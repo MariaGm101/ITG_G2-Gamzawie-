@@ -10,20 +10,59 @@ namespace cafe_Shop_project.Controllers
     public class AccountController : Controller
     {
         // GET: AccountController
+        private readonly RoleManager<IdentityRole> _roleManager;
         //userManager will hold the UserManager instance
         private readonly UserManager<User> userManager;
         //signInManager will hold the SignInManager instance
         private readonly SignInManager<User> signInManager;
         public AccountController(UserManager<User> userManager,
-            SignInManager<User> signInManager)
+            SignInManager<User> signInManager, RoleManager<IdentityRole> roleManager)
         {
             this.userManager = userManager;
             this.signInManager = signInManager;
+            _roleManager = roleManager;
         }
         public IActionResult Index()
         {
             return View();
         }
+        public async Task<IActionResult> theAdmin()
+        {
+            //  this is the Admin info run it for only one time  then log in with the same info here 
+            //https://localhost:7071/Account/theAdmin using this path 
+            var user = new User
+            {
+                UserName = "Admin",
+                Email = "admincafe@gmail.com",
+                Discriminator = "User"
+            };
+            var model = new RegisterViewModel
+            {
+                UserName = "Admin",
+                Email = "admincafe@gmail.com",
+                Password = "Admin#123456#",
+                ConfirmPassword = "Admin#123456#",
+               
+            };
+            IdentityRole newRole = new IdentityRole { Name = "admin" };
+            await _roleManager.CreateAsync(newRole);
+           
+            var result = await userManager.CreateAsync(user,model.Password);
+               
+                if (result.Succeeded)
+                {
+                    await signInManager.SignInAsync(user, isPersistent: false);
+                    await userManager.AddToRoleAsync(user, "admin");
+                    return RedirectToAction("Index", "Home");
+                }
+                
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
+            return RedirectToAction("Index", "Home");
+        }
+        
         [HttpGet]
         public IActionResult Register()
         {
@@ -59,23 +98,32 @@ namespace cafe_Shop_project.Controllers
             return View(model);
         }
         [HttpGet]
-        public IActionResult Login()
+        public IActionResult Login(string? ReturnUrl = null)
         {
+            ViewData["ReturnUrl"] = ReturnUrl;
             return View();
         }
         [HttpPost]
         [AllowAnonymous]
         // there is a problom with the login method i do not know way its not working 
-        public async Task<IActionResult> Login(LoginViewModel model)
+        public async Task<IActionResult> Login(LoginViewModel model, string? ReturnUrl)
         {
             if (ModelState.IsValid)
             {
-                var result = await signInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
+                var result = await signInManager.PasswordSignInAsync(/*model.Email*/model.UserName, model.Password, model.RememberMe, lockoutOnFailure: false);
 
                 if (result.Succeeded)
                 {
                     // Handle successful login
-                    return RedirectToAction(nameof(HomeController.Index), "Home");
+                    if (!string.IsNullOrEmpty(ReturnUrl) && Url.IsLocalUrl(ReturnUrl))
+                    {
+                        return Redirect(ReturnUrl);
+                    }
+                    else
+                    {
+                        // Redirect to default page
+                        return RedirectToAction("Index", "Home");
+                    }
                 }
                 //if (result.RequiresTwoFactor)
                 //{
@@ -111,6 +159,23 @@ namespace cafe_Shop_project.Controllers
             else
             {
                 return Json($"Email {Email} is already in use.");
+            }
+        }
+        [AllowAnonymous]
+        [HttpPost]
+        [HttpGet]
+        public async Task<IActionResult> IsUserNameAvailable(string UserName)
+        {
+            //Check If the Email Id is Already in the Database
+            var user = await userManager.FindByNameAsync(UserName);
+
+            if (user == null)
+            {
+                return Json(true);
+            }
+            else
+            {
+                return Json($"The User Name : {UserName} is already in use.");
             }
         }
         public IActionResult ForgotPassword()

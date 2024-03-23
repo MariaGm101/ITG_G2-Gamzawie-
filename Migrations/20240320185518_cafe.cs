@@ -49,6 +49,7 @@ namespace cafe_Shop_project.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                    table.UniqueConstraint("UQ_UserName", m => m.UserName);
                 });
 
             migrationBuilder.CreateTable(

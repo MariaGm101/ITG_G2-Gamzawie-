@@ -10,4 +10,13 @@
         public User? User { get; set; }
 
     }
+    public class Cart
+    {
+        public string Id { get; set; }
+        public int password { get; set; }
+        public int? cardnum { get; set; }
+        public int UserId { get; set; }
+        public User User { get; set; }
+    }
+    
 }

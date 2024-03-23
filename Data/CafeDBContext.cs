@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using cafe_Shop_project.Models;
 namespace cafe_Shop_project.Data
 {
-    public class CafeDBContext:IdentityDbContext
+    public class CafeDBContext:IdentityDbContext<User>
     {
         public CafeDBContext(DbContextOptions<CafeDBContext> options): base(options)
         {

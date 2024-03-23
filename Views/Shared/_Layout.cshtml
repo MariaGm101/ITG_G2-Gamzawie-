@@ -34,6 +34,10 @@
                         @*If the user is signed-in display Logout link*@
                         @if (SignInManager.IsSignedIn(User))
                         {
+                            if (User.IsInRole("admin"))
+                            {
+                                
+                            }
                             <li class="nav-item">
                                 <form method="post" asp-controller="Account" asp-action="Logout">
                                     <button type="submit" style="width:auto"

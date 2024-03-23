@@ -13,8 +13,8 @@ builder.Services.AddDbContext<CafeDBContext>(options =>
     options.UseSqlServer(connectionString));
 
 builder.Services.AddIdentity<User, IdentityRole>()
-                    .AddEntityFrameworkStores<CafeDBContext>();
-                    //.AddDefaultTokenProviders();
+                    .AddEntityFrameworkStores<CafeDBContext>()
+                    .AddDefaultTokenProviders();
 //builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(op =>
 //{
 

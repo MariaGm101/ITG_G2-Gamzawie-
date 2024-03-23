@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "Opw96R89piVuH4nVRmDonL5G0wNmJABqvuilnIZYP6Yssn608J6C9zqPJ1Dhs0/tUJgm3m/T17jqT2h67bfPUw==",
+  "dgSpecHash": "OE6tfBWi31ugePh3/e0dinnnXx8fKa2uEhOmCBi5U0qoQbcUdjl4u8PV13XDT9SNq/rkK6NJXkQbmsomuMD/EQ==",
   "success": true,
-  "projectFilePath": "F:\\cafe_Shop_project\\cafe_Shop_project.csproj",
+  "projectFilePath": "C:\\My-Github\\ITG_G2-Gamzawie-\\cafe_Shop_project.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\BEDAIA GROUP\\.nuget\\packages\\humanizer.core\\2.8.26\\humanizer.core.2.8.26.nupkg.sha512",
     "C:\\Users\\BEDAIA GROUP\\.nuget\\packages\\microsoft.aspnetcore.cryptography.internal\\6.0.27\\microsoft.aspnetcore.cryptography.internal.6.0.27.nupkg.sha512",
