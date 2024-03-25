@@ -13,5 +13,6 @@ namespace cafe_Shop_project.Data
         public DbSet<User> users { get; set; }
         public DbSet<Orders> orders { get; set; }
         public DbSet<Category> categories { get; set; }
+        public DbSet<Cart> carts { get; set; }
     }
 }

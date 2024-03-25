@@ -19,7 +19,10 @@ builder.Services.AddIdentity<User, IdentityRole>()
 //{
 
 //});
-builder.Services.ConfigureApplicationCookie(op => op.LoginPath= "/Account/Login");
+builder.Services.ConfigureApplicationCookie(op => {
+    op.LoginPath = "/Account/Login";
+    op.AccessDeniedPath = "/Account/AccessDenied";
+});
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

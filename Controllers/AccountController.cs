@@ -86,6 +86,7 @@ namespace cafe_Shop_project.Controllers
                 if (result.Succeeded)
                 {
                     await signInManager.SignInAsync(user, isPersistent: false);
+                    await userManager.AddToRoleAsync(user, "user");
                     return RedirectToAction("Index", "Home");
                 }
                 // If there are any errors, add them to the ModelState object
@@ -178,10 +179,17 @@ namespace cafe_Shop_project.Controllers
                 return Json($"The User Name : {UserName} is already in use.");
             }
         }
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult AccessDenied()
+        {
+            return View();
+        }
         public IActionResult ForgotPassword()
         {
             return View();
         }
+
         public IActionResult ResetPassword()
         {
             return View();
