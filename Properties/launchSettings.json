@@ -33,6 +33,9 @@
         "ASPNETCORE_URLS": "https://localhost:7071;http://localhost:5071"
       },
       "distributionName": ""
+    },
+    "Profile 1": {
+      "commandName": "IIS"
     }
   }
 }

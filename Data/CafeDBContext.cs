@@ -1,11 +1,12 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using cafe_Shop_project.Models;
 namespace cafe_Shop_project.Data
 {
-    public class CafeDBContext:IdentityDbContext<User>
+    public class CafeDBContext : IdentityDbContext<User>
     {
-        public CafeDBContext(DbContextOptions<CafeDBContext> options): base(options)
+        public CafeDBContext(DbContextOptions<CafeDBContext> options) : base(options)
         {
 
         }
@@ -14,5 +15,17 @@ namespace cafe_Shop_project.Data
         public DbSet<Orders> orders { get; set; }
         public DbSet<Category> categories { get; set; }
         public DbSet<Cart> carts { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+            // Customizing the ASP.NET Identity model and overriding the defaults if needed
+            builder.Entity<IdentityUserRole<string>>()
+                   .HasOne<IdentityRole>()
+                   .WithMany()
+                   .HasForeignKey(ur => ur.RoleId)
+                   .OnDelete(DeleteBehavior.NoAction);
+
+        }
     }
 }

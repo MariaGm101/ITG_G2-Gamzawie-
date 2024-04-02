@@ -25,41 +25,48 @@
 
                     @if (SignInManager.IsSignedIn(User))
                     {
-                        <ul class="navbar-nav flex-grow-1">
-                            <li class="nav-item">
+                        <ul class="navbar-nav flex-grow-1 ">
+                            <li class="nav-item ">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                             </li>
+
                             @if (User.IsInRole("admin"))
                             {
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="Manage" asp-action="ListRoles">List Role</a>
-                                </li>
+                                <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" 
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    Manage
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                    <a class="dropdown-item" asp-controller="Manage" asp-action="ListUsers">Users</a>
+                                    <a class="dropdown-item" asp-controller="Manage" asp-action="ListRoles">Roles</a>
+                                </ul>
+                            </li>
                             }
-                            @if(User.IsInRole("user"))
+                            @if(User.IsInRole("user") && !User.IsInRole("admin"))
                             {
                                 <li>
                                     <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="MyOrders">My Orders</a>
                                 </li>
-                                <li>
+                                @*<li>
                                     <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="AccountSettings">Settings</a>
                                 </li>
+                                <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" 
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    Settings
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                    <a class="dropdown-item" asp-controller="Account" asp-action="ListUsers">Users</a>
+                                    <a class="dropdown-item" asp-controller="Account" asp-action="ListRoles">Roles</a>
+                                </ul>
+                            </li>*@
                                 
                             }
                         </ul>
-                        <ul class="navbar-nav ml-auto">
-                            
-                            <li class="nav-item">
-                                    <form method="post" asp-controller="Account" asp-action="Logout">
-                                        <button type="submit" style="width:auto"
-                                            class="nav-link btn btn-link py-0">
-                                        Logout @User?.Identity?.Name
-                                        </button>
-                                    </form>
-                             </li>
-                        </ul>
-                        <ul class="navbar-nav">
+                        <ul class="navbar-nav col" @*style="display: flex;justify-content: center;align-items: center;margin: 0 40px; "*@>
                             <li>
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Pasrty">pasrty</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Pasrty">Pasrty</a>
                             </li>
                             <li>
                                     <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Drinks">Drinks</a>
@@ -67,8 +74,39 @@
                             <li>
                                     <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Sweets">Sweets</a>
                             </li>
+                            <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="BestSales">Best Sales</a>
+                            </li>
                         </ul>
-                        
+                        <ul class="navbar-nav ml-auto col">
+                            
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" 
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    @User?.Identity?.Name
+                                </a>
+                                <ul class="dropdown-menu col-9" aria-labelledby="navbarDropdownMenuLink">
+@*                                    <a class="dropdown-item" asp-controller="Account" asp-action="ResetPassword">Reset Password</a>
+*@                                    <a class="dropdown-item" asp-controller="Account" asp-action="DeleteAccount">Delete Account</a>
+                                    <a class="dropdown-item" asp-controller="Account" asp-action="ChangePassword">Change Password</a>
+                                    <form method="post" asp-controller="Account" asp-action="Logout">
+                                        <button type="submit" style="width:auto" class="nav-link btn btn-link py-0">
+                                             Logout @User?.Identity?.Name
+                                        </button>
+                                    </form>
+                                </ul>
+                            </li>
+                            @*<li class="nav-item">
+
+                                    <form method="post" asp-controller="Account" asp-action="Logout">
+                                        <button type="submit" style="width:auto"
+                                            class="nav-link btn btn-link py-0">
+                                        Logout @User?.Identity?.Name
+                                        </button>
+                                    </form>
+                             </li>*@
+                        </ul>
+                         
                     }
                     else
                     {
@@ -80,7 +118,7 @@
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                             </li>
                         </ul>
-                        <ul class="navbar-nav col" >
+                        <ul class="navbar-nav col-6" >
                             <li>
                                     <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Drinks">Drinks</a>
                             </li>

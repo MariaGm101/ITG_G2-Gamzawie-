@@ -140,3 +140,5 @@ C:\My-Github\ITG_G2-Gamzawie-\obj\Debug\net6.0\refint\cafe_Shop_project.dll
 C:\My-Github\ITG_G2-Gamzawie-\obj\Debug\net6.0\cafe_Shop_project.pdb
 C:\My-Github\ITG_G2-Gamzawie-\obj\Debug\net6.0\cafe_Shop_project.genruntimeconfig.cache
 C:\My-Github\ITG_G2-Gamzawie-\obj\Debug\net6.0\ref\cafe_Shop_project.dll
+C:\My-Github\ITG_G2-Gamzawie-\bin\Debug\net6.0\Microsoft.AspNetCore.Authentication.Google.dll
+C:\My-Github\ITG_G2-Gamzawie-\bin\Debug\net6.0\Microsoft.AspNetCore.Authentication.Facebook.dll

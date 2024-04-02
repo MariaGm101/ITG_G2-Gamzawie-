@@ -1,6 +1,10 @@
 ﻿using cafe_Shop_project.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 
 namespace cafe_Shop_project.Controllers
 {
@@ -12,8 +16,39 @@ namespace cafe_Shop_project.Controllers
         {
             _logger = logger;
         }
-
+        
         public IActionResult Index()
+        {
+            return View();
+        }
+
+        public IActionResult Drinks()
+        {
+            return View();
+        }
+
+        public IActionResult BestSales()
+        {
+            return View();
+        }
+
+        [Authorize(Roles ="user")]
+        public IActionResult MyOrders()
+        {
+            return View();
+        }
+
+        public IActionResult AccountSettings()
+        {
+            return View();
+        }
+
+        public IActionResult Pasrty()
+        {
+            return View();
+        }
+
+        public IActionResult Sweets()
         {
             return View();
         }
