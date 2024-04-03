@@ -1,24 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\My-Github\\ITG_G2-Gamzawie-\\cafe_Shop_project.csproj": {}
+    "D:\\web\\ITG_G2-Gamzawie-\\cafe_Shop_project.csproj": {}
   },
   "projects": {
-    "C:\\My-Github\\ITG_G2-Gamzawie-\\cafe_Shop_project.csproj": {
+    "D:\\web\\ITG_G2-Gamzawie-\\cafe_Shop_project.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\My-Github\\ITG_G2-Gamzawie-\\cafe_Shop_project.csproj",
+        "projectUniqueName": "D:\\web\\ITG_G2-Gamzawie-\\cafe_Shop_project.csproj",
         "projectName": "cafe_Shop_project",
-        "projectPath": "C:\\My-Github\\ITG_G2-Gamzawie-\\cafe_Shop_project.csproj",
-        "packagesPath": "C:\\Users\\BEDAIA GROUP\\.nuget\\packages\\",
-        "outputPath": "C:\\My-Github\\ITG_G2-Gamzawie-\\obj\\",
+        "projectPath": "D:\\web\\ITG_G2-Gamzawie-\\cafe_Shop_project.csproj",
+        "packagesPath": "C:\\Users\\G.B\\.nuget\\packages\\",
+        "outputPath": "D:\\web\\ITG_G2-Gamzawie-\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\BEDAIA GROUP\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Users\\G.B\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -26,7 +22,8 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "F:\\مكاتب": {},
+          "D:\\SW\\خدوج\\Employeement Portal\\packages": {},
+          "D:\\web\\packages": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
