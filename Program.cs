@@ -55,6 +55,8 @@ builder.Services.AddAuthentication()
 builder.Services.ConfigureApplicationCookie(op => {
     op.LoginPath = "/Account/Login";
     op.AccessDeniedPath = "/Account/AccessDenied";
+    op.Cookie.Name = "Cafe website project";
+    op.Cookie.HttpOnly = true;
 });
 
 builder.Services.AddAuthorization(options =>

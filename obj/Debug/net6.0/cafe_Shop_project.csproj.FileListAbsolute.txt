@@ -142,3 +142,6 @@ C:\My-Github\ITG_G2-Gamzawie-\obj\Debug\net6.0\cafe_Shop_project.genruntimeconfi
 C:\My-Github\ITG_G2-Gamzawie-\obj\Debug\net6.0\ref\cafe_Shop_project.dll
 C:\My-Github\ITG_G2-Gamzawie-\bin\Debug\net6.0\Microsoft.AspNetCore.Authentication.Google.dll
 C:\My-Github\ITG_G2-Gamzawie-\bin\Debug\net6.0\Microsoft.AspNetCore.Authentication.Facebook.dll
+C:\My-Github\ITG_G2-Gamzawie-\bin\Debug\net6.0\packages\microsoft.entityframeworkcore.tools\6.0.1\tools\netcoreapp2.0\any\ef.runtimeconfig.json
+C:\My-Github\ITG_G2-Gamzawie-\bin\Debug\net6.0\packages\microsoft.entityframeworkcore.tools\6.0.27\tools\netcoreapp2.0\any\ef.runtimeconfig.json
+C:\My-Github\ITG_G2-Gamzawie-\bin\Debug\net6.0\packages\microsoft.entityframeworkcore.tools\8.0.2\tools\netcoreapp2.0\any\ef.runtimeconfig.json
