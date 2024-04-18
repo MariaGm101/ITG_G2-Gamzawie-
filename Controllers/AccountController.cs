@@ -151,7 +151,7 @@ namespace cafe_Shop_project.Controllers
             {
                 var user = await userManager.FindByEmailAsync(model.Email);
                 //var user = await userManager.FindByNameAsync(model.UserName);
-                var result = await signInManager.PasswordSignInAsync( user , model.Password, model.RememberMe, lockoutOnFailure:true);
+                var result = await signInManager.PasswordSignInAsync(user , model.Password, model.RememberMe, lockoutOnFailure:true);
 
                 if (result.Succeeded)
                 {
