@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using cafe_Shop_project.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using cafe_Shop_project.Models;
+using cafe_Shop_project.Models.ViewModels.AdminSettings;
 using Microsoft.AspNetCore.Authentication.Facebook;
 var builder = WebApplication.CreateBuilder(args);
 
@@ -55,7 +56,7 @@ builder.Services.AddAuthentication()
 builder.Services.ConfigureApplicationCookie(op => {
     op.LoginPath = "/Account/Login";
     op.AccessDeniedPath = "/Account/AccessDenied";
-    op.Cookie.Name = "Cafe website project";
+    op.Cookie.Name = "Cafe_website_project";
     op.Cookie.HttpOnly = true;
 });
 

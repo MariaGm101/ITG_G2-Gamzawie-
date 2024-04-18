@@ -1,7 +1,10 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
+using cafe_Shop_project.Models.ViewModels.AccountSettings;
+using cafe_Shop_project.Models.ViewModels;
 using cafe_Shop_project.Models;
+using cafe_Shop_project.Models.ViewModels.AdminSettings;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Authentication;
@@ -87,6 +90,14 @@ namespace cafe_Shop_project.Controllers
                     Discriminator = "User"
 
                 };
+                var status = new Status();
+                var userExist = await userManager.FindByNameAsync(model.UserName);
+                if (userExist != null)
+                {
+                    status.StatusCode = 0;
+                    status.Message = "User Already Exist";
+                    
+                }
                 // Store user data in AspNetUsers database table
                 var result = await userManager.CreateAsync(user, model.Password);
                 // If user is successfully created, sign-in the user using
@@ -100,6 +111,12 @@ namespace cafe_Shop_project.Controllers
                     await signInManager.SignInAsync(user, isPersistent: false);
                     await userManager.AddToRoleAsync(user, "user");
                     return View("RegistrationSuccessful");
+                }
+                if (!result.Succeeded)
+                {
+
+                    status.StatusCode = 0;
+                    status.Message = "User Creation Failed";
                 }
                 // If there are any errors, add them to the ModelState object
                 // which will be displayed by the validation summary tag helper
@@ -133,7 +150,8 @@ namespace cafe_Shop_project.Controllers
             if (ModelState.IsValid)
             {
                 var user = await userManager.FindByEmailAsync(model.Email);
-                var result = await signInManager.PasswordSignInAsync(model.Email, /*model.UserName*//*,*/ model.Password, model.RememberMe, lockoutOnFailure:true);
+                //var user = await userManager.FindByNameAsync(model.UserName);
+                var result = await signInManager.PasswordSignInAsync( user , model.Password, model.RememberMe, lockoutOnFailure:true);
 
                 if (result.Succeeded)
                 {

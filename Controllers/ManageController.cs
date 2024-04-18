@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using cafe_Shop_project.Models;
+using cafe_Shop_project.Models.ViewModels.AdminSettings;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 namespace cafe_Shop_project.Controllers
