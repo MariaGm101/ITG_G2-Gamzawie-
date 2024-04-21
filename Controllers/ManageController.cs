@@ -5,7 +5,10 @@ using System.Security.Claims;
 using cafe_Shop_project.Models;
 using cafe_Shop_project.Models.ViewModels.AdminSettings;
 using Microsoft.AspNetCore.Authentication;
+using cafe_Shop_project.Data;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Hosting;
 namespace cafe_Shop_project.Controllers
 {
     [Authorize(Roles = "admin")]
@@ -14,11 +17,15 @@ namespace cafe_Shop_project.Controllers
     {
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly UserManager<User> _userManager;
+        private readonly CafeDBContext _context;
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public ManageController(RoleManager<IdentityRole> roleManager, UserManager<User> userManager)
+        public ManageController(RoleManager<IdentityRole> roleManager, UserManager<User> userManager, CafeDBContext context, IWebHostEnvironment webHostEnvironment)
         {
             _roleManager = roleManager;
             _userManager = userManager;
+            _context = context;
+            _webHostEnvironment = webHostEnvironment;
         }
 
         public IActionResult Index()
@@ -569,5 +576,289 @@ namespace cafe_Shop_project.Controllers
             }
         }
 
+        [HttpGet]
+        public async Task<IActionResult> ListProducts()
+        {
+            var productcontext = _context.products.Include(e => e.category).ToListAsync();
+            return View(await productcontext);
+        }
+
+        private bool ProductExists(int id)
+        {
+            return (_context.products?.Any(e => e.Id == id)).GetValueOrDefault();
+        }
+
+        public IActionResult CreateProduct()
+        {
+            ViewData["CategoryId"] = new SelectList(_context.categories, "Id", "Name");
+            ViewBag.CategoryId = _context.categories.Select(c => new SelectListItem { Value = c.Id.ToString(), Text = c.Name }).ToList();
+            ViewBag.dropDown1 = _context.categories.ToList();
+
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateProduct([Bind("Id,product_Name,Price,Qunatity,Description,CategoryId,Imgpath")] Product product, IFormFile imageFile)
+        {
+
+            if (ModelState.IsValid)
+            {
+                //if (imageFile != null && imageFile.Length > 0)
+                //{
+                //    string uniqueFileName = Guid.NewGuid().ToString() + "_" + imageFile.FileName;
+                //    string uploadsFolder = Path.Combine(AppContext.BaseDirectory, "wwwroot", "Img");
+                //    string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+                //    using (var fileStream = new FileStream(filePath, FileMode.Create))
+                //    {
+                //        await imageFile.CopyToAsync(fileStream);
+                //    }
+                //    product.Imgpath = "/Img/" + uniqueFileName;
+                //}
+                if (imageFile != null && imageFile.Length > 0)
+                {
+                    string uniqueFileName = Guid.NewGuid().ToString() + "_" + imageFile.FileName;
+                    string imagePath = Path.Combine(_webHostEnvironment.WebRootPath, "Img", uniqueFileName);
+                    using (var fileStream = new FileStream(imagePath, FileMode.Create))
+                    {
+                        await imageFile.CopyToAsync(fileStream);
+                    }
+                    product.Imgpath = "/Img/" + uniqueFileName;
+                }
+                _context.products.Add(product);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(ListProducts));
+
+            }
+          
+            ViewBag.dropDown1 = _context.categories.ToList();
+           
+            return View(product);
+        }
+
+        public async Task<IActionResult> EditProduct(int? id)
+        {
+            if (id == null || _context.products == null)
+            {
+                return NotFound();
+            }
+            var product = await _context.products.FindAsync(id);
+            if (product == null)
+            {
+                return NotFound();
+            }
+            ViewData["CategoryId"] = new SelectList(_context.categories, "Id", "Name", product.CategoryId);
+            return View(product);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditProduct(int id, [Bind("Id, product_Name, Price, Qunatity, Description, CategoryId, IsNew")]
+        Product product,  IFormFile ImgFile)
+        {
+            if (id != product.Id)
+            {
+                return NotFound();
+            }
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    if (ImgFile != null && ImgFile.Length > 0)
+                    {
+                        string uniqueFileName = Guid.NewGuid().ToString() + "_" + ImgFile.FileName;
+                        string imagePath = Path.Combine(_webHostEnvironment.WebRootPath, "Img", uniqueFileName);
+                        using (var fileStream = new FileStream(imagePath, FileMode.Create))
+                        {
+                            await ImgFile.CopyToAsync(fileStream);
+                        }
+                        product.Imgpath = "/Img/" + uniqueFileName;
+                    }
+                    else
+                    {
+                        // If no new image is selected, retain the existing image path.
+                        var existingProduct = await _context.products.FindAsync(id);
+                        product.Imgpath = existingProduct.Imgpath;
+                    }
+                    _context.products.Update(product);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!ProductExists(product.Id))
+                    {
+                        return NotFound();
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+                return RedirectToAction(nameof(ListProducts));
+            }
+            //else
+            //{
+            //    foreach (var modelStateEntry in ModelState.Values)
+            //    {
+            //        foreach (var error in modelStateEntry.Errors)
+            //        {
+            //            Console.WriteLine(error.ErrorMessage);
+            //            ViewBag.message = error.ErrorMessage;
+            //        }
+            //    }
+            //}
+            ViewData["CategoryId"] = new SelectList(_context.categories, "Id", "Name", product.CategoryId);
+            return View(product);
+        }
+
+        public async Task<IActionResult> DeleteProduct(int? id)
+        {
+            if (id == null || _context.products == null)
+            {
+                return NotFound();
+            }
+            var product = await _context.products
+                .Include(e => e.category)
+                .FirstOrDefaultAsync(m => m.Id == id);
+            if (product == null)
+            {
+                return NotFound();
+            }
+            return View(product);
+        }
+
+        // POST: product/Delete/5
+        [HttpPost, ActionName("DeleteProduct")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            if (_context.products == null)
+            {
+                return Problem("Entity set 'CafeDbContext.products'  is null.");
+            }
+            var product = await _context.products.FindAsync(id);
+            if (product != null)
+            {
+                _context.products.Remove(product);
+            }
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(ListProducts));
+        }
+
+        [HttpGet]
+        public async Task< IActionResult> ListCategory()
+        {
+            var Categorycontext = _context.categories.ToListAsync();
+            return View(await Categorycontext);
+        }
+
+        private bool CategoryExists(int id)
+        {
+            return (_context.categories?.Any(e => e.Id == id)).GetValueOrDefault();
+        }
+
+        public IActionResult CreateCategory()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateCategory([Bind("Id,Name")] Category category)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Add(category);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(ListCategory));
+            }
+            return View(category);
+        }
+        [HttpGet]
+        public async Task<IActionResult> EditCategory(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var category = await _context.categories.FindAsync(id);
+            if (category == null)
+            {
+                return NotFound();
+            }
+
+            return View(category);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditCategory(int id, [Bind("Id,Name")] Category category)
+        {
+            if (id != category.Id)
+            {
+                return NotFound();
+            }
+
+            if (ModelState.IsValid)
+            {
+
+                try
+                {
+                    _context.Update(category);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!CategoryExists(category.Id))
+                    {
+                        return NotFound();
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+                return RedirectToAction(nameof(ListCategory));
+                
+            }
+            return View(category);
+        }
+
+        public async Task<IActionResult> DeleteCategory(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var category = await _context.categories.FindAsync(id);
+            if (category == null)
+            {
+                return NotFound();
+            }
+
+            return View(category);
+        }
+
+        [HttpPost, ActionName("DeleteCategory")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmedCategory(int id)
+        {
+            if (_context.categories == null)
+            {
+                return Problem("Entity set 'CafeDbContext.categories'  is null.");
+            }
+            var category = await _context.categories.FindAsync(id);
+            if (category != null)
+            {
+                _context.categories.Remove(category);
+            }
+            
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(ListCategory));
+        }
     }
 }
+

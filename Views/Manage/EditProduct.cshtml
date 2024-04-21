@@ -1,0 +1,53 @@
+﻿@model Product
+@{
+    ViewData["Title"] = "Edit Product";
+}
+<h2>Edit Product</h2>
+
+<form asp-action="EditProduct" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label asp-for="product_Name">Product Name</label>
+        <input asp-for="product_Name" class="form-control" />
+        <span asp-validation-for="product_Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Price">Price</label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Qunatity">Quantity</label>
+        <input asp-for="Qunatity" class="form-control" />
+        <span asp-validation-for="Qunatity" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Description">Description</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="CategoryId">Category</label>
+        <select asp-for="CategoryId" asp-items="@(new SelectList((IEnumerable<SelectListItem>)ViewData["CategoryId"], "Value", "Text", Model.CategoryId))" class="form-control">
+            <option value="">-- Select Category --</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="IsNew">Is New</label>
+        <select asp-for="IsNew"  class="form-control">
+            <option value="">-- Select  --</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select>
+        <span asp-validation-for="IsNew" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Imgpath">Image</label>
+        <input asp-for="Imgpath" name="Imgpath" type="file" class="form-control-file" />
+        <span asp-validation-for="Imgpath" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <input type="hidden" asp-for="Id" />
+    <a asp-action="ListProducts">Back to List</a>
+  
+</form>

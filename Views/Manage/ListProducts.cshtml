@@ -1,0 +1,69 @@
+﻿@model IEnumerable<cafe_Shop_project.Models.Product>
+
+@{
+    ViewData["Title"] = "All product";
+}
+
+<h1>List Products</h1>
+
+<p>
+    <a asp-action="CreateProduct">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.product_Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Price)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Qunatity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsNew)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.category)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Imgpath )
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.product_Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Price)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Qunatity)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IsNew)
+                </td>
+                <td>
+                    @if (item.category != null)
+                    {
+                        @Html.DisplayFor(modelItem => item.category.Name)
+                    }
+                </td>
+                <th>@if (item.Imgpath != null)
+                        { <img src="@item.Imgpath" alt="" style="height: 215px; width: 350px;">}
+                        else {<p>Null</p> }</th>
+                <td>
+                    <a asp-action="EditProduct" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="DetailsProduct" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="DeleteProduct" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

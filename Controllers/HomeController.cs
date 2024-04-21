@@ -5,16 +5,19 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
+using cafe_Shop_project.Data;
 
 namespace cafe_Shop_project.Controllers
 {
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly CafeDBContext _context;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, CafeDBContext context)
         {
             _logger = logger;
+            _context = context;
         }
         
         public IActionResult Index()
@@ -22,9 +25,10 @@ namespace cafe_Shop_project.Controllers
             return View();
         }
 
-        public IActionResult Drinks()
+        public async Task<IActionResult>  Drinks()
         {
-            return View();
+            var DrinksContext = _context.products.Include(e => e.category).Where(e => e.category.Name =="Drinks");
+            return View(await DrinksContext.ToListAsync());
         }
 
         public IActionResult BestSales()
@@ -38,19 +42,45 @@ namespace cafe_Shop_project.Controllers
             return View();
         }
 
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null || _context.products == null)
+            {
+                return NotFound();
+            }
+            var employee = await _context.products
+                .Include(e => e.category)
+                .FirstOrDefaultAsync(m => m.Id == id);
+            if (employee == null)
+            {
+                return NotFound();
+            }
+            return View(employee);
+        }
+
+
         public IActionResult AccountSettings()
         {
             return View();
         }
 
-        public IActionResult Pasrty()
+        public async Task< IActionResult> Pasrty()
         {
-            return View();
+            if (_context.products == null)
+            {
+                return View();
+            }
+            else
+            {
+                var PastryContext = _context.products.Include(e => e.category).Where(e => e.category.Name == "Pasrty");
+                return View(await PastryContext.ToListAsync());
+            }
         }
 
-        public IActionResult Sweets()
+        public async Task< IActionResult> Sweets()
         {
-            return View();
+            var SweetsContext = _context.products.Include(e => e.category).Where(e => e.category.Name == "Sweets");
+            return View(await SweetsContext.ToListAsync());
         }
 
         public IActionResult Privacy()

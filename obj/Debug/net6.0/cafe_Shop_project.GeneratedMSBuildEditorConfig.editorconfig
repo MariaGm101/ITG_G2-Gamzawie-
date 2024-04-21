@@ -99,8 +99,32 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxTd2VldHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/CreateCategory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXENyZWF0ZUNhdGVnb3J5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/CreateProduct.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXENyZWF0ZVByb2R1Y3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/CreateRole.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXENyZWF0ZVJvbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/DeleteCategory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXERlbGV0ZUNhdGVnb3J5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/DeleteProduct.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXERlbGV0ZVByb2R1Y3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/EditCategory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXEVkaXRDYXRlZ29yeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/EditProduct.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXEVkaXRQcm9kdWN0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/EditRole.cshtml]
@@ -109,6 +133,14 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/EditUser.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXEVkaXRVc2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/ListCategory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXExpc3RDYXRlZ29yeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/ListProducts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXExpc3RQcm9kdWN0cy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/ListRoles.cshtml]
