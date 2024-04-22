@@ -32,7 +32,7 @@
         </select>
         <span asp-validation-for="CategoryId" class="text-danger"></span>
     </div>
-    <div class="form-group">
+    @*<div class="form-group">
         <label asp-for="IsNew">Is New</label>
         <select asp-for="IsNew"  class="form-control">
             <option value="">-- Select  --</option>
@@ -40,10 +40,10 @@
             <option value="false">No</option>
         </select>
         <span asp-validation-for="IsNew" class="text-danger"></span>
-    </div>
+    </div>*@
     <div class="form-group">
         <label asp-for="Imgpath">Image</label>
-        <input asp-for="Imgpath" name="Imgpath" type="file" class="form-control-file" />
+        <input asp-for="Imgpath" name="imageFile" type="file" class="form-control-file" />
         <span asp-validation-for="Imgpath" class="text-danger"></span>
     </div>
     <button type="submit" class="btn btn-primary">Save Changes</button>

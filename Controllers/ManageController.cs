@@ -618,12 +618,12 @@ namespace cafe_Shop_project.Controllers
                 if (imageFile != null && imageFile.Length > 0)
                 {
                     string uniqueFileName = Guid.NewGuid().ToString() + "_" + imageFile.FileName;
-                    string imagePath = Path.Combine(_webHostEnvironment.WebRootPath, "Img", uniqueFileName);
+                    string imagePath = Path.Combine(_webHostEnvironment.WebRootPath, "img", uniqueFileName);
                     using (var fileStream = new FileStream(imagePath, FileMode.Create))
                     {
                         await imageFile.CopyToAsync(fileStream);
                     }
-                    product.Imgpath = "/Img/" + uniqueFileName;
+                    product.Imgpath = "/img/" + uniqueFileName;
                 }
                 _context.products.Add(product);
                 await _context.SaveChangesAsync();
@@ -653,8 +653,8 @@ namespace cafe_Shop_project.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EditProduct(int id, [Bind("Id, product_Name, Price, Qunatity, Description, CategoryId, IsNew")]
-        Product product,  IFormFile ImgFile)
+        public async Task<IActionResult> EditProduct(int id, [Bind("Id, product_Name, Price, Qunatity, Description, CategoryId, Imgpath")]
+        Product product,  IFormFile imageFile)
         {
             if (id != product.Id)
             {
@@ -664,22 +664,24 @@ namespace cafe_Shop_project.Controllers
             {
                 try
                 {
-                    if (ImgFile != null && ImgFile.Length > 0)
+                    if (imageFile != null && imageFile.Length > 0)
                     {
-                        string uniqueFileName = Guid.NewGuid().ToString() + "_" + ImgFile.FileName;
-                        string imagePath = Path.Combine(_webHostEnvironment.WebRootPath, "Img", uniqueFileName);
+                        string uniqueFileName = Guid.NewGuid().ToString() + "_" + imageFile.FileName;
+                        string imagePath = Path.Combine(_webHostEnvironment.WebRootPath, "img", uniqueFileName);
                         using (var fileStream = new FileStream(imagePath, FileMode.Create))
                         {
-                            await ImgFile.CopyToAsync(fileStream);
+                            await imageFile.CopyToAsync(fileStream);
                         }
-                        product.Imgpath = "/Img/" + uniqueFileName;
+                        product.Imgpath = "/img/" + uniqueFileName;
                     }
                     else
                     {
                         // If no new image is selected, retain the existing image path.
                         var existingProduct = await _context.products.FindAsync(id);
+
                         product.Imgpath = existingProduct.Imgpath;
                     }
+                    
                     _context.products.Update(product);
                     await _context.SaveChangesAsync();
                 }

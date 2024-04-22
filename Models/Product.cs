@@ -14,7 +14,7 @@ namespace cafe_Shop_project.Models
         [Required]
         public string Description { get; set; }
         public int CategoryId { get; set; }
-        public bool? IsNew { get; set; }
+        //public bool? IsNew { get; set; }
         public Category? category { get; set; }
         //[Required]
         [Display(Name = "Image")]
