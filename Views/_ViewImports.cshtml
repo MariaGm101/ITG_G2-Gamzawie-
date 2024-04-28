@@ -1,4 +1,51 @@
-﻿@using cafe_Shop_project
+﻿@
+ using cafe_Shop_project
 @using cafe_Shop_project.Models
 @using Microsoft.AspNetCore.Authorization
-@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper, Microsoft.AspNetCore.Mvc.TagHelpers
+html{
+menu {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 10px;
+      margin: 0 auto;
+      max-width: 600px;
+    }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 10px;
+      margin: 0 auto;
+      max-width: 600px;
+    }
+
+    .menu-item {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: auto;
+    }
+
+    .menu-item h3 {
+      margin-top: 5px;
+      font-size: 16px;
+    }
+    .menu-item p {
+      margin-top: 5px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+    div class="menu">
+        div class="menu-item">
+            img src="coffee1.jpg" alt=""
+           < h3></h3>
+            <p>.</p>
+        </div>
+        <div class="menu-item"
+             }
