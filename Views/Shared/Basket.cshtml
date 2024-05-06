@@ -1,0 +1,52 @@
+﻿@model List<BasketItem>
+
+<h1>Basket</h1>
+
+@if (Model.Count == 0)
+{
+    <p>Your basket is empty.</p>
+}
+else
+{
+    <table class="table  table-bordered table-hover">
+       <thead>
+            <tr>
+               <th>Image</th>
+               <th>Product Name</th>
+               <th>Quantity</th>
+               <th>Price</th>
+               <th>Total</th>
+               <th>Description</th>
+            </tr>
+       </thead>
+        
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><img src="@item.ImgPath" class="img-thumbnail" width="200" height="150"/></td>
+                    <td>@item.Product_Name</td>
+                    <td>
+                        <form method="post" asp-action="UpdateQuantity" asp-controller="Home">
+                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <input type="number" name="quantity" value="@item.Quantity" />
+                            <button type="submit" class="btn btn-outline-primary">Update</button>
+                        </form>
+                    </td>
+                    <td>@item.Price</td>
+                    <td>@(item.Price * item.Quantity)</td>
+                    <td>@item.Description</td>
+                    <td>
+                        <form method="post" asp-action="RemoveFromBasket" asp-controller="Home">
+                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <button type="submit" class="btn btn-danger">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div>
+        <a  asp-action="Checkout" asp-controller="Home" class="btn btn-outline-primary">Proceed to Checkout</a>
+    </div>
+}

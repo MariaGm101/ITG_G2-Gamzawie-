@@ -1,6 +1,162 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿
 <h1> Best Sales</h1>
+@*@{
+    ViewData["Title"] = "Drinks";
+}
+*@
+@model IEnumerable<cafe_Shop_project.Models.Product>
+
+<h1> coffe & tea</h1>
+  <style>
+    /* ستايل العناصر */
+    #main-container {
+      display: flex;
+      justify-content: center;
+    }
+
+    .main-image {
+      width: 100%;
+    }
+
+    .product-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .product-card {
+      width: 260px;
+      margin: 10px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+   
+
+    .product-price {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px;
+      margin-top: 10px;
+      color: #fff;
+      background-color: #007bff;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .button.shopping-cart {
+      background-color: #28a745;
+    }
+
+    .button.like {
+      background-color: #dc3545;
+    }
+
+    .button-icon {
+      margin-right: 5px;
+    }
+     .product-image {
+      width: 230px;
+      height: 200px;
+       border-radius: 0%;
+      margin-bottom: 10px;
+    }
+    
+  </style>
+
+<body>
+  <div id="main-container">
+   
+    <div class="product-container">
+       @foreach (var item in Model)
+       {
+           <div class="product-card">
+               <a asp-action="Details" asp-controller="Home" asp-route-id="@item.Id"><img class="product-image" src="@item.Imgpath" alt="Product Image" ></a>
+               <h5>@item.product_Name</h5>
+               <p > @item.Description</p>
+               <p class="product-price">@item.Price</p>
+               <form method="post" asp-action="AddToBasket" asp-controller="Home">
+                        <input type="hidden" name="productId" value="@item.Id" />
+                        <input type="hidden" name="productName" value="@item.product_Name" />
+                        <input type="hidden" name="price" value="@item.Price" />
+                        <input type="hidden" name="description" value="@item.Description" />
+                        <input type="hidden" name="quantity" value="1" />
+                        <input type="hidden" name="Imgpath" value="@item.Imgpath" />
+                        <button type="submit" class="button shopping-cart"><span class="button-icon">&#128722;</span>Add to Basket</button>
+               </form>
+               <button class="like-button"></button>
+           </div>
+       }
+      
+      <!-- تكرار العناصر الأخرى -->
+    </div>
+  </div>
+</body>
+
+<style>
+    .like-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ff5252, #d50000);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-family: "Arial", sans-serif;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    width: 50px;
+    height: 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .like-button:before {
+    content: "\2764"; /* Heart Icon */
+    font-size: 30px;
+    color: #fff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .like-button:hover {
+    animation: heartBeat 0.6s infinite;
+  }
+  
+  .like-button:hover:before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  
+  .like-button:active:after {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  
+  .keyframes heartBeat {
+    from {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  
+</style>
+ 
+

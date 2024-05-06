@@ -15,6 +15,8 @@ namespace cafe_Shop_project.Data
         public DbSet<Orders> orders { get; set; }
         public DbSet<Category> categories { get; set; }
         public DbSet<Cart> carts { get; set; }
+        public DbSet<BasketItem> baskets { get; set; }
+        public DbSet<Delivery> deliveries { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -25,7 +27,11 @@ namespace cafe_Shop_project.Data
                    .WithMany()
                    .HasForeignKey(ur => ur.RoleId)
                    .OnDelete(DeleteBehavior.NoAction);
-
+            builder.Entity<Orders>()
+                   .HasMany(o => o.BasketItems)
+                   .WithOne()
+                   .HasForeignKey(b => b.OrdersId);
+            
         }
     }
 }

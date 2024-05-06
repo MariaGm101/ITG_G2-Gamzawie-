@@ -149,35 +149,87 @@ namespace cafe_Shop_project.Controllers
             model.ExternalLogins = (await signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
             if (ModelState.IsValid)
             {
-                var user = await userManager.FindByEmailAsync(model.Email);
-                //var user = await userManager.FindByNameAsync(model.UserName);
-                var result = await signInManager.PasswordSignInAsync(user , model.Password, model.RememberMe, lockoutOnFailure:true);
-
-                if (result.Succeeded)
+                if (model.EmailOrUserName.Contains("@") && model.EmailOrUserName.EndsWith(".com"))
                 {
-                    // Handle successful login
-                    if (!string.IsNullOrEmpty(ReturnUrl) && Url.IsLocalUrl(ReturnUrl))
+                    var user = await userManager.FindByEmailAsync(model.EmailOrUserName);
+
+                    if (user != null)
                     {
-                        return Redirect(ReturnUrl);
+                        var result = await signInManager.PasswordSignInAsync(user, model.Password, model.RememberMe, lockoutOnFailure: true);
+
+                        if (result.Succeeded)
+                        {
+                            // Handle successful login
+                            if (!string.IsNullOrEmpty(ReturnUrl) && Url.IsLocalUrl(ReturnUrl))
+                            {
+                                return Redirect(ReturnUrl);
+                            }
+                            else
+                            {
+                                // Redirect to default page
+                                return RedirectToAction("Index", "Home");
+                            }
+                        }
+
+                        if (result.IsLockedOut)
+                        {
+                            await SendAccountLockedEmail(model.EmailOrUserName);
+                            return View("AccountLocked");
+                        }
+                        else
+                        {
+                            var attemptsLeft = userManager.Options.Lockout.MaxFailedAccessAttempts - await userManager.GetAccessFailedCountAsync(user);
+                            ModelState.AddModelError(string.Empty, $"Invalid Login Attempt. Remaining Attempts : {attemptsLeft}");
+                            return View(model);
+                        }
                     }
                     else
                     {
-                        // Redirect to default page
-                        return RedirectToAction("Index", "Home");
+                        ModelState.AddModelError(string.Empty, "Invalid email address.");
+                        return View(model);
                     }
-                }
-                
-                if (result.IsLockedOut)
-                {
-                    await SendAccountLockedEmail(model.Email);
-                    return View("AccountLocked");
                 }
                 else
                 {
-                    var attemptsLeft = userManager.Options.Lockout.MaxFailedAccessAttempts - await userManager.GetAccessFailedCountAsync(user);
-                    ModelState.AddModelError(string.Empty, $"Invalid Login Attempt. Remaining Attempts : {attemptsLeft}");
-                    return View(model);
+                    var user = await userManager.FindByNameAsync(model.EmailOrUserName);
+
+                    if (user != null)
+                    {
+                        var result = await signInManager.PasswordSignInAsync(user, model.Password, model.RememberMe, lockoutOnFailure: true);
+
+                        if (result.Succeeded)
+                        {
+                            // Handle successful login
+                            if (!string.IsNullOrEmpty(ReturnUrl) && Url.IsLocalUrl(ReturnUrl))
+                            {
+                                return Redirect(ReturnUrl);
+                            }
+                            else
+                            {
+                                // Redirect to default page
+                                return RedirectToAction("Index", "Home");
+                            }
+                        }
+
+                        if (result.IsLockedOut)
+                        {
+                            await SendAccountLockedEmail(model.EmailOrUserName);
+                            return View("AccountLocked");
+                        }
+                        else
+                        {
+                            var attemptsLeft = userManager.Options.Lockout.MaxFailedAccessAttempts - await userManager.GetAccessFailedCountAsync(user);
+                            ModelState.AddModelError(string.Empty, $"Invalid Login Attempt. Remaining Attempts : {attemptsLeft}");
+                            return View(model);
+                        }
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(string.Empty, "Invalid username.");
+                        return View(model);
+                    }
                 }
+
             }
 
             // If we got this far, something failed, redisplay form

@@ -48,24 +48,20 @@ builder.Services.AddAuthentication()
     options.ClientSecret = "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";
 })
 .AddFacebook(facebookOptions =>
- {
-     facebookOptions.ClientId = "450166157386947";
-     facebookOptions.ClientSecret = "149b98e345573b3ce419194ac2be229b";
- });
+{
+    facebookOptions.ClientId = "450166157386947";
+    facebookOptions.ClientSecret = "149b98e345573b3ce419194ac2be229b";
+});
 
 builder.Services.ConfigureApplicationCookie(op => {
     op.LoginPath = "/Account/Login";
     op.AccessDeniedPath = "/Account/AccessDenied";
     op.Cookie.Name = "Cafe_website_project";
     op.Cookie.HttpOnly = true;
+
 });
 
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("DeleteRolePolicy",
-        policy => policy.RequireClaim("Delete Role"));
-});
-
+builder.Services.AddSession();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -91,6 +87,8 @@ app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseSession();
 
 app.MapControllerRoute(
     name: "default",

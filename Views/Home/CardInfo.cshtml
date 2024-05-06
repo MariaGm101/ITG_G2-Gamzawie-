@@ -1,0 +1,27 @@
+﻿@model Cart
+
+<h1>Cart</h1>
+
+<form method="post" asp-action="CardInfo" asp-controller="Home">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <p>@ViewBag.mes</p>
+    <div class="form-group">
+        <label asp-for="CVV"></label>
+        <input  asp-for="CVV" name="CVV" class="form-control"  />
+        <span asp-validation-for="CVV" class="text-danger"></span>    
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ExpDate">Expiration Date</label>
+        <input type="month" asp-for="ExpDate" name="ExpDate" class="form-control" inputmode="numeric" pplaceholder="mm/yyyy" min="2024-06"pattern="[0-9]{4}-[0-9]{2}"/>
+        <span asp-validation-for="ExpDate" class="text-danger"></span>    
+    </div>
+
+    <div class="form-group">
+        <label asp-for="cardnum">Credit Card Number</label>
+        <input  asp-for="cardnum" name="cardnum" class="form-control"  />
+        <span asp-validation-for="cardnum" class="text-danger"></span>    
+    </div>
+
+    <button type="submit" class="btn btn-primary">Process Cart</button>
+</form>

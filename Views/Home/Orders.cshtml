@@ -1,0 +1,40 @@
+﻿@model System.Collections.Generic.IEnumerable<cafe_Shop_project.Models.Orders>
+<h1>Deleviry Orders</h1>
+
+@if (Model.Any())
+{
+    foreach (var order in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-header">
+                Order Id : @order.Id
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Name: @order.User.Name</h5>
+                <p>Payment Date: @order.PaymentDate</p>
+                <p>Location: @order.User.Location</p>
+                <p>Total: @order.Total</p>
+                <p>Payment Type: @order.PaymentType</p>
+            </div>
+            <div class="card-footer">
+               <form method="post" asp-controller="Home" asp-action="Orders" >
+                   <input type="hidden" value="@order.Id" name="Id">
+                   <input type="hidden" value="@order.User.Name">
+                   <input type="hidden" value="@order.PaymentDate">
+                   <input type="hidden" value="@order.User.Location">
+                   <input type="hidden" value="@order.Total">
+                   <input type="hidden" value="@order.PaymentType">
+                   <button type="submit" class="btn btn-info">Deliver complate</button>
+               </form>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="card">
+        <div class="card-header">
+            No Orders Yet
+        </div>
+    </div>
+}

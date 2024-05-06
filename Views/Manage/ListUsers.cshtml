@@ -36,6 +36,7 @@
                            onclick="confirmDelete('@user.Id', true)">Delete</a>
                     </span>
                 </form>
+                <a asp-action="ManageUserRoles" asp-controller="Manage" asp-route-UserId="@user.Id" class="btn btn-primary">Edit Role</a>
             </div>
         </div>
     }

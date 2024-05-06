@@ -1,0 +1,49 @@
+﻿@model User
+
+@{
+    ViewBag.Title = "Settings";
+}
+
+<h1>Settings</h1>
+
+<div class="card mb-3">
+            <div class="card-header">
+                @*User Id : @Model.Id*@
+                Hello @Model.UserName
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">what you want to do with your Account?</h5>
+            </div>
+            <div class="card-footer">
+                <form method="post" asp-action="DeleteUser" asp-route-UserId="@Model.Id">
+                    <span id="confirmDeleteSpan_@Model.Id" style="display:none">
+                        <span>Are you sure you want to Delete?</span>
+                        <button type="submit" class="btn btn-danger">Yes</button>
+                        <a href="#" class="btn btn-primary"
+                           onclick="confirmDelete('@Model.Id', false)">No</a>
+                    </span>
+                    <span id="deleteSpan_@Model.Id">
+                        <a href="#" class="btn btn-danger"
+                           onclick="confirmDelete('@Model.Id', true)">Delete</a>
+                    </span>
+                </form>
+                <a  asp-controller="Account" asp-action="AddPassword" class="btn btn-primary">Change Password</a>
+                
+            </div>
+</div>
+
+
+
+<script>
+    function confirmDelete(uniqueId, isDeleteClicked) {
+        var deleteSpan = 'deleteSpan_' + uniqueId;
+        var confirmDeleteSpan = 'confirmDeleteSpan_' + uniqueId;
+        if (isDeleteClicked) {
+            $('#' + deleteSpan).hide();
+            $('#' + confirmDeleteSpan).show();
+        } else {
+            $('#' + deleteSpan).show();
+            $('#' + confirmDeleteSpan).hide();
+        }
+    }
+</script>

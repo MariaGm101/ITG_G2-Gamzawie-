@@ -71,8 +71,24 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXJyb3JcRXJyb3IuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Home/AccountSettings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBY2NvdW50U2V0dGluZ3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/My-Github/ITG_G2-Gamzawie-/Views/Home/BestSales.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxCZXN0U2FsZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Home/CardInfo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxDYXJkSW5mby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Home/Checkout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxDaGVja291dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Home/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxEZXRhaWxzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/My-Github/ITG_G2-Gamzawie-/Views/Home/Drinks.cshtml]
@@ -85,6 +101,14 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/My-Github/ITG_G2-Gamzawie-/Views/Home/MyOrders.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxNeU9yZGVycy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Home/OrderConfirmation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxPcmRlckNvbmZpcm1hdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Home/Orders.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxPcmRlcnMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/My-Github/ITG_G2-Gamzawie-/Views/Home/Pasrty.cshtml]
@@ -151,20 +175,16 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXExpc3RVc2Vycy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/ManageRoleClaims.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXE1hbmFnZVJvbGVDbGFpbXMuY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/ManageUserClaims.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXE1hbmFnZVVzZXJDbGFpbXMuY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/My-Github/ITG_G2-Gamzawie-/Views/Manage/ManageUserRoles.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlXE1hbmFnZVVzZXJSb2xlcy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/My-Github/ITG_G2-Gamzawie-/Views/Shared/AccountLocked.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEFjY291bnRMb2NrZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/My-Github/ITG_G2-Gamzawie-/Views/Shared/Basket.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEJhc2tldC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/My-Github/ITG_G2-Gamzawie-/Views/Shared/ConfirmationEmailSent.cshtml]
